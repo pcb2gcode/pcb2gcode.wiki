@@ -81,8 +81,8 @@ spindle speed during drilling (rounds per minute)
 **--milldrill** <br>
 If **--milldrill** is given, the milling head will be used to drill the holes in the PCB. Holes up to the size of the milling head will be drilled regularly (possibly creating a bigger hole than intended), the other holes are created by moving the head in circles using the feed and infeed parameters used in cutting.
 
-**--drill-front** <br>
-use the coordinates of the front side for drilling instead of the coordinates of the back side
+**--drill-side** <br>
+use the coordinates for the specified side for drilling.  Valid choices are `front` `back` and `auto`
 
 **--onedrill** <br>
 use only one drill bit size
