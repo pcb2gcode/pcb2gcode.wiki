@@ -16,7 +16,7 @@ These programs follow the usual GNU command line syntax, with long options start
 
 Instead of passing all options on the command line, nearly all options can be stored in a file named _millproject_. There, options are given one per line as _option_=_value_ pairs (without the two dashes), and can be separated by blank lines and commented (everything after a '#' character is treated as a comment). Options that don't take an argument (like **metric**) are entered as _option_=true or _option_=1 there.
 
-Unless configured otherwise, numeric values are in units of inch and inch/minute. When the **--metric** option is given, they are in mm and mm/minute.
+Unless configured otherwise, numeric values are in units of inch and inch/minute. When the **--metric** option is given, they are in mm and mm/minute.  For all options that are numeric, units can be specified.  For example, `5 inches` or `300revolutions/second`.  Specified units override the `--metric` option.
 
 **--front** _filename.gbr_ <br>
 Engrave the front side according to the given file (typically used in two-sided boards).
