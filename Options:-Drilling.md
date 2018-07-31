@@ -14,6 +14,7 @@ These are the options are are useful for drilling:
                                         Holes smaller than this are drilled.  
                                         This implies milldrill
   --zdrill arg                          drill depth
+  --zmilldrill arg                      milldrilling depth
   --drill-feed arg                      drill feed in [i/m] or [mm/m]
   --drill-speed arg                     spindle rpm when drilling
   --drill-side arg (=auto)              drill side; valid choices are front, 
@@ -76,7 +77,7 @@ drill=my_project.drl
 milldrill=false                 # Turned off to use drilling (default)
 #milldrill-diameter=2mm         # Unused
 #min-milldrill-hole-diameter    # Unused
-zdrill=1.6mm                    # PCB is 1.4mm but drill an extra 0.2 mm to make sure to go clean through
+zdrill=-1.6mm                   # PCB is 1.4mm but drill an extra 0.2 mm to make sure to go clean through
 drill-feed=500mm/minute         # How fast to plunge the drill bit
 drill-speed=10000rpm            # How fast to spin the drill bit
 drill-side=auto                 # Let pcb2gcode choose which side to drill and report the results in the output
@@ -102,8 +103,8 @@ zcut=-0.13inches                # Mill away 0.13 inches each pass
 Same as drilling or milldrilling but use a much smaller depth to make a small indentation.
 
 ```
-zdrill=0.2mm                    # Just leave a mark for the drill press later
-onedrill=true                   # Use the same drill for all the indentations
+zdrill=-0.2mm                   # Just leave a mark for the drill press later
+onedrill=true                   # All the pilot holes can use the same drill
 ```
 ### Drill small holes and milldrill the big ones
 
@@ -111,4 +112,14 @@ Combine the milldrill and drilling configurations from above and add this:
 
 ```
 min-milldrill-hole-diameter=2mm # Holes 2mm or above are milldrilled, the rest are drilled
+```
+
+
+### Pilot holes for the drilling but full depth for milling
+
+The default milldrill depth is the same as zdrill but you can override it with `zmilldrill`.
+
+```
+zdrill=-0.2mm                   # Just leave a mark for the drill press later
+zmilldrill=-1.6mm               # milldrilling all the way through the PCB
 ```
