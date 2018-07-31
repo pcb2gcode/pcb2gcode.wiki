@@ -26,3 +26,6 @@ These are the useful options:
 ```
 
 ## Zero start
+
+Your PCB might have all the milling and drilling far from the center.  For example, there is no milling near (0,0) and all the milling is far away from the origin.
+
