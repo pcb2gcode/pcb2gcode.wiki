@@ -1,7 +1,7 @@
 # Drilling
 
 These are the options are are useful for drilling:
-
+```
   --drill arg                           Excellon drill file
   --milldrill [=arg(=1)] (=0)           [DEPRECATED] Use min-milldrill-hole-dia
                                         meter=0 instead
@@ -21,3 +21,4 @@ These are the options are are useful for drilling:
   --drill-output arg (=drill.ngc)       output file for drilling
   --milldrill-output arg (=milldrill.ngc)
                                         output file for milldrilling
+```
