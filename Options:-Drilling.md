@@ -1,4 +1,4 @@
-# Drilling
+# Options: Drilling
 
 pcb2gcode can convert an Excellon File Format drill file to gcode instructions for your CNC.
 
