@@ -29,7 +29,13 @@ These are the useful options:
 
 Your PCB might have all the milling and drilling far from the center.  For example, there is no milling near (0,0) and all the milling is far away from the origin.
 
-By setting `zero-start=true`, pcb2gcode will move the project so that the drilling and milling is closer to the machine's (0,0).  However, if you are using tools that depend on the (0,0) in the gerber file being maintained, you shouldn't use this.
+![](https://github.com/pcb2gcode/pcb2gcode/blob/master/extras/zero_start_false.png)
+
+By setting `zero-start=true`, pcb2gcode will move the project so that the drilling and milling is closer to the machine's (0,0):
+
+![](https://github.com/pcb2gcode/pcb2gcode/blob/master/extras/zero_start_true.png)
+
+If you are using tools that depend on the (0,0) in the gerber file being maintained, you shouldn't use this.
 
 ## Offsets
 
@@ -39,6 +45,14 @@ If you need a positioning other than `zero-start`, you can put your own offsets 
 
 The `mirror-axis` option sets along which line to flip the PCB when milling or drilling the other side.  For example, here is a board with copper layers on the front and back.  The front side has a trace that says "Front" on it and the back side says "Back".  Back is written backwards because we are looking _through_ the board to the other side.  When made correctly, "Front" and "Back" are written correctly and not reversed.
 
+![](https://github.com/pcb2gcode/pcb2gcode/blob/master/extras/mirror_axis_example.png)
+
 After milling one side, the board needs to be flipped over and milled on the other side.  With `mirror-axis=0` (the default), we need to flip the board over along the zero axis of the CNC to mill the other side.  This means that the CNC needs to be wide enough to fit both sides, side-by-side:
 
+![](https://github.com/pcb2gcode/pcb2gcode/blob/master/extras/mirror_axis_zero.png)
+
 If we instead set `mirror-axis=35mm`, the approximate center line of the board, then we can flip the board along the x=35mm line and the milling area is much smaller so we can work using a smaller CNC.  In the image below, we see how the front and back side are more overlapping.
+
+![](https://github.com/pcb2gcode/pcb2gcode/blob/master/extras/mirror_axis_35.png)
+
+Alignment pins can be placed along the mirror-axis or on both sides of it at equal distances from the line.
