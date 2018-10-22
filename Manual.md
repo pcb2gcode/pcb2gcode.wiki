@@ -203,7 +203,7 @@ Show version of program.
 **gerbv**(1),
 **pcb**(1).
 
-For further information about **pcb2gcode**, see the project wiki http://sourceforge.net/apps/mediawiki/pcb2gcode/.
+For further information about **pcb2gcode**, see the project wiki https://github.com/pcb2gcode/pcb2gcode/wiki/Manual.
 
 ### AUTHOR
 pcb2gcode was written by Patrick Birnzain, loosely based on an earlier program of the same name by Jeff Prothero (Cynbe ru Taren), which in term was based even more loosely on Matthew Sager's gerber_to_gcode.
