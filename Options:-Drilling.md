@@ -4,6 +4,7 @@ pcb2gcode can convert an Excellon File Format drill file to gcode instructions f
 
 These are the options are are useful for drilling:
 ```
+Drilling options, for making holes in the PCB:
   --drill arg                           Excellon drill file
   --milldrill [=arg(=1)] (=0)           [DEPRECATED] Use min-milldrill-hole-dia
                                         meter=0 instead
@@ -13,15 +14,20 @@ These are the options are are useful for drilling:
                                         minimum hole width or milldrilling.  
                                         Holes smaller than this are drilled.  
                                         This implies milldrill
-  --zdrill arg                          drill depth
+  --zdrill arg                          drilling depth
   --zmilldrill arg                      milldrilling depth
   --drill-feed arg                      drill feed in [i/m] or [mm/m]
   --drill-speed arg                     spindle rpm when drilling
+  --drill-front [=arg(=1)]              [DEPRECATED, use drill-side instead] 
+                                        drill through the front side of board
   --drill-side arg (=auto)              drill side; valid choices are front, 
                                         back or auto (default)
   --drills-available arg                list of drills available
   --onedrill [=arg(=1)] (=0)            use only one drill bit size
   --drill-output arg (=drill.ngc)       output file for drilling
+  --nog91-1 [=arg(=1)] (=0)             do not explicitly set G91.1 in drill 
+                                        headers
+  --nog81 [=arg(=1)] (=0)               replace G81 with G0+G1
   --milldrill-output arg (=milldrill.ngc)
                                         output file for milldrilling
 ```
@@ -34,7 +40,9 @@ There are two ways to make holes in your board:
 
 Drilling is the usual way and important for small holes which can otherwise not be milled because they are smaller than a milling bit diameter.
 
-Milldrilling is more useful for large holes that are larger than the milling bit.  Also, a single milling bit can do many sizes.
+Milldrilling is more useful for large holes that are larger than the milling bit.  Also, a single milling bit can do any size that is at least as big as the milling bit.
+
+![Milldrilling example photo](https://github.com/pcb2gcode/pcb2gcode/blob/master/extras/milldrill.png)
 
 ## G85 slots ([specification](https://gist.github.com/katyo/5692b935abc085b1037e))
 
@@ -106,6 +114,7 @@ Same as drilling or milldrilling but use a much smaller depth to make a small in
 zdrill=-0.2mm                   # Just leave a mark for the drill press later
 onedrill=true                   # All the pilot holes can use the same drill
 ```
+
 ### Drill small holes and milldrill the big ones
 
 Combine the milldrill and drilling configurations from above and add this:
@@ -113,8 +122,6 @@ Combine the milldrill and drilling configurations from above and add this:
 ```
 min-milldrill-hole-diameter=2mm # Holes 2mm or above are milldrilled, the rest are drilled
 ```
-
-
 ### Pilot holes for the drilling but full depth for milling
 
 The default milldrill depth is the same as zdrill but you can override it with `zmilldrill`.
