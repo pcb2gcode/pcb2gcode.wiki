@@ -1,4 +1,4 @@
-# Options: Two-sided PCB
+# Options:  Alignment for two sided PCB and offsets
 
 Printing a two-sided PCB has specific challenges because you need a way to reliably flip over the PCB and do the other side while maintaining alignment.  The method that pcb2gcode uses is alignment pins.  The steps are:
 
