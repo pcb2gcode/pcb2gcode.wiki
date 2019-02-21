@@ -1,1 +1,82 @@
 # Options: Milling
+
+pcb2gcode can convert gerber files into milling instructions for your CNC.
+
+These are the options are are useful for milling:
+```
+Milling options, for milling traces into the PCB:
+  --front arg                           front side RS274-X .gbr
+  --back arg                            back side RS274-X .gbr
+  --voronoi [=arg(=1)] (=0)             generate voronoi regions (requires 
+                                        --vectorial)
+  --offset arg                          [DEPRECATED} use --mill-diameters and 
+                                        --milling-overlap.  Distance between 
+                                        the PCB traces and the end mill path; 
+                                        usually half the isolation width
+  --mill-diameters arg (=0)             Diameters of mill bits, used in the 
+                                        order that they are provided.
+  --milling-overlap arg (=50 %)         How much to overlap milling passes, 
+                                        from 0% to 100% or an absolute length
+  --isolation-width arg (=0)            Minimum isolation width between copper 
+                                        surfaces
+  --extra-passes arg (=0)               [DEPRECATED] use --isolation-width 
+                                        instead. Specify the the number of 
+                                        extra isolation passes, increasing the 
+                                        isolation width half the tool diameter 
+                                        with each pass
+  --pre-milling-gcode arg               custom gcode inserted before the start 
+                                        of milling each trace (used to activate
+                                        pump or fan or laser connected to fan)
+  --post-milling-gcode arg              custom gcode inserted after the end of 
+                                        milling each trace (used to deactivate 
+                                        pump or fan or laser connected to fan)
+  --zwork arg                           milling depth in inches (Z-coordinate 
+                                        while engraving)
+  --mill-feed arg                       feed while isolating in [i/m] or [mm/m]
+  --mill-vertfeed arg                   vertical feed while isolating in [i/m] 
+                                        or [mm/m]
+  --mill-speed arg                      spindle rpm when milling
+  --mill-feed-direction arg (=0)        In which direction should all milling 
+                                        occur
+  --invert-gerbers [=arg(=1)] (=0)      Invert polarity of front and back 
+                                        gerbers, causing the milling to occur 
+                                        inside the shapes
+  --preserve-thermal-reliefs [=arg(=1)] (=1)
+                                        generate mill paths for thermal reliefs
+                                        in voronoi mode
+  --front-output arg (=front.ngc)       output file for front layer
+  --back-output arg (=back.ngc)         output file for back layer
+```
+
+## `--front` vs `--back`
+
+When you mill, you can make one-sided boards or two-sided boards.  For one-sided boards, you'll usually only having milling on the back.  The components are soldered to pads on the bottom and the traces there connect them:
+
+![PCB top and bottom](https://raw.githubusercontent.com/pcb2gcode/pcb2gcode/master/extras/pcb_top_and_bottom.jpg)
+
+If you want to use both then you should read about two-sided boards.
+
+## `--voronoi`
+
+This is for milling [voronoi](https://en.wikipedia.org/wiki/Voronoi_diagram) regions.  Voronoi milling mills along the line dividing between traces.  This minimizes the amount of milling needed.  If you don't mind the traces having different shapes then this can decrease the milling time.
+
+![Voronoi example](https://raw.githubusercontent.com/pcb2gcode/pcb2gcode/master/extras/voronoi.png) ![Non-voronoi example](https://raw.githubusercontent.com/pcb2gcode/pcb2gcode/master/extras/not_voronoi.png)
+
+## `--isolation-width` (used to be `--extra-passes`)
+
+This is how thick around each trace to clear out the copper.  Here's an example where the milling bit's diameter wasn't enough to clear out all the isolation-width in 1 pass, so it made 2:
+
+![2 passes](https://raw.githubusercontent.com/pcb2gcode/pcb2gcode/master/testing/gerbv_example/sharp_corner/expected/processed_back_0.svg)
+
+## `--milling-overlap`
+
+This is how much to overlap when there is more than pass needed.  The default is 50%.  It can be specified as a percentage of the milling diameter or as a constant width, in mm or thou for example.
+
+## `--mill-diameters` (used to be `--offset`)
+
+This is the diameters of the milling bits.  If you specify more than one, the first milling bit will be used only where it fits.  Each successive milling bit will be used only where the previous milling didn't already clear away a path.  The final milling bit will always isolate all traces, even if it means potentially milling into the trace itself.  If this happens, a "contentions" error will be displayed and an SVG file with the areas in contention marked will be made.
+
+In the example above, the milling bit wasn't able to get into the sharp corner.  Specifying a second milling bit fixes that.  Notice how the milling happens near the corner and doesn't redo the already milled sections from the previous image:
+
+![Second mill bit](https://raw.githubusercontent.com/pcb2gcode/pcb2gcode/master/testing/gerbv_example/sharp_corner/expected/processed_back_1.svg)
+
