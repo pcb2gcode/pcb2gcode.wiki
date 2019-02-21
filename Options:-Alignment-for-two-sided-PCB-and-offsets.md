@@ -13,14 +13,16 @@ Printing a two-sided PCB has specific challenges because you need a way to relia
 
 These are the useful options:
 ```
+Alignment options, useful for aligning the milling on opposite sides of the PCB:
   --x-offset arg (=0)                   offset the origin in the x-axis by this
                                         length
   --y-offset arg (=0)                   offset the origin in the y-axis by this
                                         length
-  --drill-side arg (=auto)              drill side; valid choices are front, 
-                                        back or auto (default)
   --zero-start [=arg(=1)] (=0)          set the starting point of the project 
                                         at (0,0)
+  --mirror-absolute [=arg(=1)] (=1)     [DEPRECATED, must always be true] 
+                                        mirror back side along absolute zero 
+                                        instead of board center
   --mirror-axis arg (=0)                For two-sided boards, the PCB needs to 
                                         be flipped along the axis x=VALUE
 ```
