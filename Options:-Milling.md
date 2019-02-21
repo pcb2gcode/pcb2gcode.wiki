@@ -80,3 +80,26 @@ In the example above, the milling bit wasn't able to get into the sharp corner. 
 
 ![Second mill bit](https://raw.githubusercontent.com/pcb2gcode/pcb2gcode/master/testing/gerbv_example/sharp_corner/expected/processed_back_1.svg)
 
+## `--pre-milling-gcode` and `--post-milling-gcode`
+
+This lets you insert any text you want right before and after milling.  This can be useful for turning a fan or laser on or off, for example, if you're using `pcb2gcode` with a laser to burn away an area.
+
+## `--zwork`
+
+This is the depth at which to mill for milling traces.  It ought to be below the surface of the board, so it's negative.  If you use autolevelling, this height is adjusted based on the probed values.
+
+## `--mill-feed` and `--mill-vertfeed` and `--mill-speed`
+
+This set the options for the motion of the mill.  The `mill-feed` is how fast to move horizontally through the material and the `mill-vertfeed` is how fast to move down vertically.  Up movements are done at full speed (G0).  The `mill-speed` is the rate of rotation of the milling bit.
+
+## `--mill-feed-direction`
+
+This sets the direction in which milling will occur.  The default is "any" but "climb" and "conventional" are available.  You can read more about ["climb" vs "conventional"](https://duckduckgo.com/?q=climb+vs+conventional&ia=web).  If you find that when you mill, one side of the milled line has less burrs than the other, you can use this setting to choose the direction in milling.  With extra-passes, this will make sure to mill the correct direction.  This also affects the direction of milldrilling holes.
+
+## `--invert-gerbers`
+
+Sometimes you want to reverse the polarity of the input gerbers and mill inside areas instead of outside.  For example, in [this case](https://github.com/pcb2gcode/pcb2gcode/issues/291).  This option will invert all gerbers so that milling will happen inside and not outside.  Combined with a high isolation-width, this will potentially mill out all the insides of each shape.
+
+## `--preserve-thermal-reliefs`
+
+This only has effect if `--voronoi` is set.  `pcb2gcode` will try to identify thermal reliefs and mill them.  The default is "true" and this can be left alone.
