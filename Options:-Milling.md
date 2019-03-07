@@ -2,7 +2,7 @@
 
 pcb2gcode can convert gerber files into milling instructions for your CNC.
 
-These are the options are are useful for milling:
+These are the options which are useful for milling:
 ```
 Milling options, for milling traces into the PCB:
   --front arg                           front side RS274-X .gbr
