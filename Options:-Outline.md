@@ -8,8 +8,6 @@ Outline options, for cutting the PCB out of the FR4:
   --outline arg                         pcb outline polygon RS274-X .gbr
   --fill-outline [=arg(=1)] (=1)        accept a contour instead of a polygon 
                                         as outline (enabled by default)
-  --outline-width arg (=0.0015 m)       width of the outline, used only when 
-                                        vectorial is disabled
   --cutter-diameter arg                 diameter of the end mill used for 
                                         cutting out the PCB
   --zcut arg                            PCB cutting depth in inches
