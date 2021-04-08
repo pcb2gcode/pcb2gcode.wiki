@@ -63,7 +63,7 @@ This is the G0 speed of your machine in the vertical direction.  It is used for 
 
 This is the G0 speed of your machine in the horizontal direction.  It is used for calculating the optimal path for saving time in milling.  The default is reasonable and if you set it incorrectly, at worst your milling might take a little longer because the path won't as short.  Most likely it will make no difference.  This assumes that your machine has the same max speed in both the x and y directions and the two are independant, so moving from 0,0 to 0,100 is just as fast as moving from 0,0 to 100,100.  (Most CNC machines work like this.)  Put the max speed along either x or y.
 
-## `--backtrack``
+## `--backtrack`
 
 To make the best path that will mill quickly, pcb2gcode sometimes need to figure out get from milling one part of the board to milling another part of the board.  There are two ways to do that:
 
