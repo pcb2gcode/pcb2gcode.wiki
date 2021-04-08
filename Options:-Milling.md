@@ -59,7 +59,7 @@ When you mill, you can make one-sided boards or two-sided boards.  For one-sided
 
 ![PCB top and bottom](https://raw.githubusercontent.com/pcb2gcode/pcb2gcode/master/extras/pcb_top_and_bottom.jpg)
 
-If you want to use both then you should read about two-sided boards.
+If you want to use both then you should read about [two-sided-boards](https://github.com/pcb2gcode/pcb2gcode/wiki/Options:-Alignment-for-two-sided-PCB-and-offsets).
 
 ## `--voronoi`
 
@@ -67,23 +67,23 @@ This is for milling [voronoi](https://en.wikipedia.org/wiki/Voronoi_diagram) reg
 
 ![Voronoi example](https://raw.githubusercontent.com/pcb2gcode/pcb2gcode/master/extras/voronoi.png) ![Non-voronoi example](https://raw.githubusercontent.com/pcb2gcode/pcb2gcode/master/extras/not_voronoi.png)
 
-## `--isolation-width` (used to be `--extra-passes`)
-
-This is how thick around each trace to clear out the copper.  Here's an example where the milling bit's diameter wasn't enough to clear out all the isolation-width in 1 pass, so it made 2:
-
-![2 passes](https://raw.githubusercontent.com/pcb2gcode/pcb2gcode/master/testing/gerbv_example/sharp_corner/expected/processed_back_0.svg)
-
-## `--milling-overlap`
-
-This is how much to overlap when there is more than pass needed.  The default is 50%.  It can be specified as a percentage of the milling diameter or as a constant width, in mm or thou for example.
-
-## `--mill-diameters` (used to be `--offset`)
+## `--mill-diameters` (prefer this instead of the old `--offset`)
 
 This is the diameters of the milling bits.  If you specify more than one, the first milling bit will be used only where it fits.  Each successive milling bit will be used only where the previous milling didn't already clear away a path.  The final milling bit will always isolate all traces, even if it means potentially milling into the trace itself.  If this happens, a "contentions" error will be displayed and an SVG file with the areas in contention marked will be made.
 
 In the example above, the milling bit wasn't able to get into the sharp corner.  Specifying a second milling bit fixes that.  Notice how the milling happens near the corner and doesn't redo the already milled sections from the previous image:
 
 ![Second mill bit](https://raw.githubusercontent.com/pcb2gcode/pcb2gcode/master/testing/gerbv_example/sharp_corner/expected/processed_back_1.svg)
+
+## `--milling-overlap`
+
+This is how much to overlap when there is more than pass needed.  The default is 50%.  It can be specified as a percentage of the milling diameter or as a constant width, in `mm` or `thou` for example.
+
+## `--isolation-width` (prefer this instead of the old `--extra-passes`)
+
+This is how thick around each trace to clear out the copper.  Here's an example where the milling bit's diameter wasn't enough to clear out all the isolation-width in 1 pass, so it made 2:
+
+![2 passes](https://raw.githubusercontent.com/pcb2gcode/pcb2gcode/master/testing/gerbv_example/sharp_corner/expected/processed_back_0.svg)
 
 ## `--pre-milling-gcode` and `--post-milling-gcode`
 
@@ -99,12 +99,22 @@ This set the options for the motion of the mill.  The `mill-feed` is how fast to
 
 ## `--mill-feed-direction`
 
-This sets the direction in which milling will occur.  The default is "any" but "climb" and "conventional" are available.  You can read more about ["climb" vs "conventional"](https://duckduckgo.com/?q=climb+vs+conventional&ia=web).  If you find that when you mill, one side of the milled line has less burrs than the other, you can use this setting to choose the direction in milling.  With extra-passes, this will make sure to mill the correct direction.  This also affects the direction of milldrilling holes.
+This sets the direction in which milling will occur.  The default is "any" but "climb" and "conventional" are available.  You can read more about ["climb" vs "conventional"](https://duckduckgo.com/?q=climb+vs+conventional&ia=web).  If you find that when you mill, one side of the milled line has less burrs than the other, you can use this setting to choose the direction in milling.  This also affects the direction of milldrilling holes.
 
 ## `--invert-gerbers`
 
 Sometimes you want to reverse the polarity of the input gerbers and mill inside areas instead of outside.  For example, in [this case](https://github.com/pcb2gcode/pcb2gcode/issues/291).  This option will invert all gerbers so that milling will happen inside and not outside.  Combined with a high isolation-width, this will potentially mill out all the insides of each shape.
 
+## `--draw-gerber-lines`
+
+If you want, you can use this option to draw the silk layer on to your board.  It will treat drawn lines not as traces to be milled around but instead as lines to be milled.  You could use this with a very small point to etch gerber lines into the non-plated side of a one-sided board.  Or you could attach a pen to your CNC machine to draw the silk layer, either directly on to the PCB or on to a sticker to apply later.  For example, this silk layer:
+
+![silk layer](https://raw.githubusercontent.com/pcb2gcode/pcb2gcode/master/extras/silk_layer.png)
+
+Becomes:
+
+![silk layer milled](https://raw.githubusercontent.com/pcb2gcode/pcb2gcode/master/extras/silk_layer_milled.png)
+
 ## `--preserve-thermal-reliefs`
 
-This only has effect if `--voronoi` is set.  `pcb2gcode` will try to identify thermal reliefs and mill them.  The default is "true" and this can be left alone.
+This only has effect if `--voronoi` is set.  `pcb2gcode` will try to identify thermal reliefs and mill them.  The default is "true" and this can be left alone.  (pcb2gcode guesses that any hole in a shape that doesn't have a trace inside of it is perhaps a thermal hole.  In any case, this extra milling is always safe.)
