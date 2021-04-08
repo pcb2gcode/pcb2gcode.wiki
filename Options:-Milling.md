@@ -7,12 +7,13 @@ These are the options which are useful for milling:
 Milling options, for milling traces into the PCB:
   --front arg                           front side RS274-X .gbr
   --back arg                            back side RS274-X .gbr
-  --voronoi [=arg(=1)] (=0)             generate voronoi regions (requires 
-                                        --vectorial)
-  --offset arg                          [DEPRECATED} use --mill-diameters and 
-                                        --milling-overlap.  Distance between 
-                                        the PCB traces and the end mill path; 
-                                        usually half the isolation width
+  --voronoi [=arg(=1)] (=0)             generate voronoi regions
+  --offset arg (=0)                     Note: Prefer to use --mill-diameters 
+                                        and --milling-overlap if you just 
+                                        that's what you mean.  An optional 
+                                        offset to add to all traces, useful if 
+                                        the bit has a little slop that you want
+                                        to keep out of the trace.
   --mill-diameters arg (=0)             Diameters of mill bits, used in the 
                                         order that they are provided.
   --milling-overlap arg (=50 %)         How much to overlap milling passes, 
@@ -35,12 +36,16 @@ Milling options, for milling traces into the PCB:
   --mill-feed arg                       feed while isolating in [i/m] or [mm/m]
   --mill-vertfeed arg                   vertical feed while isolating in [i/m] 
                                         or [mm/m]
+  --mill-infeed arg                     maximum milling depth; PCB may be cut 
+                                        in multiple passes
   --mill-speed arg                      spindle rpm when milling
   --mill-feed-direction arg (=0)        In which direction should all milling 
                                         occur
   --invert-gerbers [=arg(=1)] (=0)      Invert polarity of front and back 
                                         gerbers, causing the milling to occur 
                                         inside the shapes
+  --draw-gerber-lines [=arg(=1)] (=0)   Draw lines in the gerber file as just 
+                                        lines and not as filled in shapes
   --preserve-thermal-reliefs [=arg(=1)] (=1)
                                         generate mill paths for thermal reliefs
                                         in voronoi mode
