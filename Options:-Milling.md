@@ -59,7 +59,7 @@ When you mill, you can make one-sided boards or two-sided boards.  For one-sided
 
 ![PCB top and bottom](https://raw.githubusercontent.com/pcb2gcode/pcb2gcode/master/extras/pcb_top_and_bottom.jpg)
 
-If you want to use both then you should read about [two-sided-boards](https://github.com/pcb2gcode/pcb2gcode/wiki/Options:-Alignment-for-two-sided-PCB-and-offsets).
+If you want to use both then you should read about [two-sided boards](https://github.com/pcb2gcode/pcb2gcode/wiki/Options:-Alignment-for-two-sided-PCB-and-offsets).
 
 ## `--voronoi`
 
@@ -93,9 +93,9 @@ This lets you insert any text you want right before and after milling.  This can
 
 This is the depth at which to mill for milling traces.  It ought to be below the surface of the board, so it's negative.  If you use autolevelling, this height is adjusted based on the probed values.
 
-## `--mill-feed` and `--mill-vertfeed` and `--mill-speed`
+## `--mill-feed` and `--mill-vertfeed` and `--mill-speed` and `--mill-infeed`
 
-This set the options for the motion of the mill.  The `mill-feed` is how fast to move horizontally through the material and the `mill-vertfeed` is how fast to move down vertically.  Up movements are done at full speed (G0).  The `mill-speed` is the rate of rotation of the milling bit.
+This set the options for the motion of the mill.  The `mill-feed` is how fast to move horizontally through the material and the `mill-vertfeed` is how fast to move down vertically.  Up movements are done at full speed (G0).  The `mill-speed` is the rate of rotation of the milling bit.  The `mill-infeed` specifies how deep to make each pass of the milling.  If the `--zwork` specifies more milling than the `mill-infeed` then milling will be done in multiple passes of increasing depth.
 
 ## `--mill-feed-direction`
 
