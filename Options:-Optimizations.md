@@ -37,7 +37,7 @@ Optimization options, for faster PCB creation, smaller output files, and differe
 
 ## `--optimise`
 
-This reduces file size greatly by removing some of the accuracy in the trace.  For example, a curve specified with many points will have some of the points removed so that it's roughly the same shape.  It uses the [Ramer-Douglas-Peucker algorithm](https://en.wikipedia.org/wiki/Ramer%E2%80%93Douglas%E2%80%93Peucker_algorithm).  Default is "true".
+This reduces file size greatly by removing some of the accuracy in the trace.  For example, a curve specified with many points will have some of the points removed so that it's roughly the same shape.  It uses the [Ramer-Douglas-Peucker algorithm](https://en.wikipedia.org/wiki/Ramer%E2%80%93Douglas%E2%80%93Peucker_algorithm).  Default is 0.1 mils.
 
 ## `--eulerian-paths`
 
