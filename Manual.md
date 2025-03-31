@@ -1,3 +1,5 @@
+# This document is obsolete.  Use the wiki pages instead.
+
 ### NAME
 pcb2gcode - command-line tool for engraving PCBs using CNCs
 
