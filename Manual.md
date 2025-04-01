@@ -1,4 +1,4 @@
-# This document is obsolete.  Use the wiki pages instead.
+# This document is obsolete.  Use the wiki pages from the _sidebar_ instead.
 
 ### NAME
 pcb2gcode - command-line tool for engraving PCBs using CNCs
